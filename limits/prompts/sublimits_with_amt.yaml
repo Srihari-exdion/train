@@ -32,7 +32,6 @@ what_to_extract:
             - 'Look at the top of the column to find the label for the amount.'
             - 'Format: "[Header Name] [Amount]".'
             - 'Example: "Monthly Work Loss $2,000, Other Expenses (Per Day) $25, Additional Death Benefit $0".'
-            - 'If the amount is "$ Included", you can skip it, but extract all numerical values.'
             - 'If there is NO explicit "{sublimits_and_aggregates}" text or value in the source document, the value MUST be NULL.'
 
         - line_of_business:
