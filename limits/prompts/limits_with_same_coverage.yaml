@@ -1,5 +1,5 @@
 field: 'limits'
-also_appears_as: ["{limits}"]
+also_appears_as: ["{limits}", "Cost of Hire"]
 
 system_notes:
   - "REFERENCE ONLY: All examples provided in descriptions are for reference and context. Do not extract the example text itself unless it literally appears in the document."
@@ -10,7 +10,7 @@ what_to_extract:
     description: |
       A list where each item represents a single row of coverage and has:
         - limit amount:
-            - 'Extract values related to policy limits of liability. These may or may not contain a currency symbol like "$" or "USD". "{extra_info}"'
+            - 'Extract values related to policy limits of liability. These may or may not contain a currency symbol like "$" or "USD".'
             - 'If multiple valid limits appear in the same row, combine them into a single string, comma-separated.'
             - 'if there is any context of "{deductible}", "Comprehensive Deductible", "Collision Deductible" dont extract cause its invalid limits.'
             

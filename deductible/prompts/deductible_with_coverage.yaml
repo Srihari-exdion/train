@@ -1,6 +1,6 @@
 field: 'deductible'
 
-also_appears_as: ["deductible", "retention", "ded", "{deductible}"]
+also_appears_as: ["deductible", "retention", "policy deductible", "ded", "{deductible}"]
 
 what_to_extract:
   deductible:
@@ -15,12 +15,14 @@ what_to_extract:
           - 'consider as retention (e.g., "EACH CLAIM RETENTION", "Agreement A Retention: $10,000") if you find.'
 
         - coverage for deductible:
-          - 'Associated description given by "{coverage}".'
+          - 'Associated coverages given by "{coverage}", "BUSINESS PERSONAL PROPERTY" headers.'
+          - 'if no coverage found extract the "{deductible}" with the description beside the amount.'
           - 'For waiting periods, use "Waiting Period" as the coverage.'
           - **'Extract the full description from the "Coverage" column that is on the same row as the deductible amount.'**
           - 'extract monetary values and its belonging coverage from the same line or sentence as the deductible amount.'
           - 'extract data from rows that have a numerical deductible amount or valid time period only which are ends with "hour", "hours" (e.g., "24 hours").'
-        
+          - **'Don't extract from "No" column (eg., "2,500 8 CARGO DED", "5,000 7 THEFT DED" etc...)  for deductibles coverage.'**
+
         - line_of_business:
           - 'extract the line_of_business(lob) from the page.'
 

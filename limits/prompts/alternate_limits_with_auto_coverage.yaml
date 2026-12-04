@@ -20,9 +20,8 @@ what_to_extract:
           - 'Do not extract from "Ded" - "Deductible".'
 
         - auto coverage for limits:
-          - 'Associated description given by LIABILITY "{auto_coverage}", "VIN" etc.'
-          - 'Assign "{alternate_limits}" to "{vin_coverage}"'
-          - 'Examples: "VIN: 123ABC8576888", "ID NO 4DRBUAFN67B123456" etc.'
+          - 'Associated coverage given by  "{auto_coverage}" etc.'
+          - 'if no coverage found extract the "{limits}", "cargo limit" header with amount.'
           - 'Generally refers to automobile etc, do not extract "line of business" in this field'
           - 'Ignore values that belong to "{invalid_coverage}".'
 

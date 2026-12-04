@@ -19,8 +19,8 @@ what_to_extract:
             - 'if there is any context of "{deductible}", "Comprehensive Deductible", "Collision Deductible" dont extract cause its invalid limits.'
 
         - coverage for limits:
-            - 'Associated description given by LIABILITY "{auto_coverage}" etc.'
-            - 'Generally refers to automobile etc'
+            - 'Associated coverage given by "{auto_coverage}" etc.'
+            - 'if no coverage found extract the "{limits}", "cargo limit" header with amount.'
             - 'Do not extract "line of business" in this field'
 
         - line_of_business:

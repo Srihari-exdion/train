@@ -18,9 +18,13 @@ what_to_extract:
             - 'Ignore premiums and deductibles. Omit vehicles with blank or unreadable stated limits; never infer missing amounts.'
 
         - autocoverage for limits:
-            - 'The corresponding autocoverage headers "{auto_coverage}" with VIN numbers.'
-            - 'Align limit amount with the "{auto_coverage}" coverage like an (example., "FORD PASSENGER VAN 1FDWE35L53HA63337").'
-            - 'Do not extract coverage if "{invalid_coverage}" is mention.'
+            - 'extract coverage given by "{auto_coverage}" only for "original cost new", "cost new", or "stated amount" these headers.'
+            - 'if no coverage found extract the "{limits}", "cargo limit" header with amount.'
+            - 'do not extract only numbers as coverage.'
+            - 'A VIN goes in this field ONLY when the amount came from an "Original Cost New", "Cost New" or "Stated Amount" header. In that case, use "{vin_coverage}" and add the VIN for that row from the vehicle schedule table (e.g., "COST NEW - VIN 1XKWD29X8WR770708").'
+            - 'To match a VIN to a row, use the "NO." / "UNIT ID" value. Never output the row number or unit ID itself.'
+            - 'For normal cargo limits (no cost new / stated amount header on the page), use only the column header text as the coverage (e.g., "CARGO LIMIT"). Do NOT add a VIN, unit ID, row number, year, make or vehicle type.'
+            - 'Never output only numbers as the coverage (e.g., "1", "2", "100,000 1" are invalid).'
             - 'Combine the Make & Model text and VIN from the same vehicle block as the extracted stated limit, using "{auto_coverage}" as guidance.'
             - 'Join wrapped vehicle-description text with spaces. Preserve the printed VIN without inventing or correcting characters.'
             - 'Omit the entire entry if its coverage matches "{invalid_coverage}". Never associate a limit with another vehicle.'

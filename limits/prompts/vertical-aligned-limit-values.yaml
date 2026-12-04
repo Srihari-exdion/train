@@ -21,9 +21,9 @@ what_to_extract:
           - 'do not extract if there is any context of "{deductible}", "Comprehensive Deductible", "Collision Deductible" dont extract cause its invalid limits.'
 
         - "vehicle identification for limits":
-          - 'Associated description given by "{vin_coverage}".'
-          - 'Extract the "{alternate_limits}" associated with the specific vehicle where "{vin_coverage}" is found.'
-          - 'Examples: "VIN: 123ABC8576888", "ID NO 4DRBUAFN67B123456" etc.'
+          - 'extract coverage given by "{vin_coverage}" only for "original cost new", "cost new", or "stated amount" these headers.'
+          - 'if no coverage found extract the "{limits}", "cargo limit" header with amount.'
+          - 'do not extract only numbers as coverage.'
           - 'Add VEHICLE IDENTIFICATION NUMBER (VIN) as description.'
           - 'Do not extract the limit amount from "Premiums" or "Premium" column'
 

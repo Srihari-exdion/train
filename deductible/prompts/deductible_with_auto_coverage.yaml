@@ -17,6 +17,7 @@ what_to_extract:
         - coverage for deductible:
           - 'Associated description given by LIABILITY "{auto_coverage}" etc.'
           - 'Extract deductibles which are in description like (eg: "deductible") with amount and separated by this symbol";".'
+          - **'Don't extract from "No" column (eg., "2,500 8 CARGO DED", "5,000 7 THEFT DED" etc...)  for deductibles coverage.'**
 
         - line_of_business:
           - 'extract the line_of_business(lob) from the page.'        

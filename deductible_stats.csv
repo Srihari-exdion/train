@@ -6,7 +6,7 @@ deductible_with_coverage.yaml,deductible_with_coverage.yaml,True,3
 deductible_with_coverage.yaml,deductible_with_coverage.yaml,True,4
 deductible_with_coverage.yaml,deductible_with_coverage.yaml,True,5
 deductible_with_coverage.yaml,deductible_with_coverage.yaml,True,6
-subdeductible_with_coverage.yaml,subdeductible_with_coverage.yaml,True,7
+subdeductible_with_coverage.yaml,indescription_subdeductible.yaml,False,7
 deductible_with_coverage.yaml,deductible_with_coverage.yaml,True,8
 deductible_with_coverage.yaml,deductible_with_coverage.yaml,True,9
 deductible_with_coverage.yaml,deductible_with_coverage.yaml,True,10
@@ -95,7 +95,7 @@ description_coverage.yaml,description_coverage.yaml,True,92
 single_retained_limit.yaml,single_retained_limit.yaml,True,93
 retrained_limit.yaml,retrained_limit.yaml,True,94
 retrained_limit.yaml,retrained_limit.yaml,True,95
-subdeductible_with_coverage.yaml,header_test.yaml,False,96
+subdeductible_with_coverage.yaml,subdeductible_with_coverage.yaml,True,96
 deductible_with_section_coverage.yaml,deductible_with_section_coverage.yaml,True,97
 deductible_with_section_coverage.yaml,deductible_with_section_coverage.yaml,True,98
 new_subdeductible-1.yaml,new_subdeductible-1.yaml,True,99
@@ -129,7 +129,7 @@ subdeductible_with_section_coverage.yaml,subdeductible_with_section_coverage.yam
 subdeductible_with_section_coverage.yaml,subdeductible_with_section_coverage.yaml,True,127
 subdeductible_with_coverage.yaml,subdeductible_with_coverage.yaml,True,128
 subdeductible_with_coverage.yaml,subdeductible_with_coverage.yaml,True,129
-subdeductible_with_coverage.yaml,deductible_with_coverage.yaml,False,130
+subdeductible_with_coverage.yaml,subdeductible_with_coverage.yaml,True,130
 deductible_with_coverage.yaml,deductible_with_coverage.yaml,True,131
 horizontal_align_with_coverage.yaml,horizontal_align_with_coverage.yaml,True,132
 tabular_under_tag.yaml,tabular_under_tag.yaml,True,133
@@ -247,3 +247,6 @@ deductible_with_twocoverage.yaml,deductible_with_twocoverage.yaml,True,244
 subdeductible_with_coverage.yaml,subdeductible_with_coverage.yaml,True,245
 subdeductible_with_coverage.yaml,subdeductible_with_coverage.yaml,True,246
 subdeductible_with_coverage.yaml,subdeductible_with_coverage.yaml,True,247
+deductible_with_coverage.yaml,deductible_with_coverage.yaml,True,248
+deductible_with_auto_coverage.yaml,deductible_with_auto_coverage.yaml,True,249
+deductible_with_auto_coverage.yaml,deductible_with_auto_coverage.yaml,True,250

@@ -13,7 +13,7 @@ what_to_extract:
       A list where each item has:
 
         - "limit cost new amount":
-          - 'Extract only the numerical value immediately following the "COST NEW:" label. (e.g., in "COST NEW: 96405", extract "96405"). "{extra_info}"'
+          - 'Extract only the numerical value immediately following the "COST NEW:" label. (e.g., in "COST NEW: 96405", extract "96405").'
           - 'extract the limit amount near "{alternate_limits}".'
           - 'Ignore values that belong to "{limits}".'
           - 'Do not extract the limit amount from "Premiums" or "Premium" column'
@@ -21,11 +21,11 @@ what_to_extract:
           - 'if there is any context of "{deductible}", "Comprehensive Deductible", "Collision Deductible" dont extract cause its invalid limits.'
 
         - "vehicle identification for limits":
-          - 'Associated description given by "{vin_coverage}".'
-          - 'Extract the "{alternate_limits}" associated with the specific vehicle where "{vin_coverage}" is found.'
-          - 'Examples: "VIN: 123ABC8576888", "ID NO 4DRBUAFN67B123456" etc.'
-          - 'Add VEHICLE IDENTIFICATION NUMBER (VIN) as description.'
-          - 'Do not extract the limit amount from "Premiums" or "Premium" column'
+          - 'extract coverage given by "{vin_coverage}" only for "original cost new", "cost new", or "stated amount" these headers.'
+          - 'if no coverage found extract the "{limits}", "cargo limit" header with amount.'
+          - 'do not extract only numbers as coverage.'
+          - 'Generally refers to automobile coverage; do not extract the "line of business" as a VIN or vehicle value.'
+          - 'Ignore all values that belong to "{invalid_coverage}".'
 
         - line_of_business:
           - 'Extract the line of business (LOB) for each row.'

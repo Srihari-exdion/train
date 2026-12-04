@@ -8,16 +8,17 @@ what_to_extract:
       A list where each item represents a deductible entry and has:
 
         - deductible amount:
-          - 'Must contain only currency values related to policy deductible (examples: "$500", "20 hours", **"10%"**,"5% subj. to a $ 1000 min", "$250,000.00 each Claim", "$1,000 deductible", "$100,000 Minus").' "{extra_info}"
+          - 'Must contain only currency values related to policy deductible (examples: "$500", "20 hours", **"10%"**,"5% subj. to a $ 1000 min", "$250,000.00 each Claim", "$1,000 deductible", "$100,000 Minus").'
           - 'If there are two deductible values on the same row (e.g., "{sublimits_and_aggregates}"),combine them into a single string separated by a comma.'
           - 'Extract every monetary value and its belonging coverage from the same line or sentence as the deductible amount.'
+          - 'If there is any percentage deductible value with monetary value, extract both values together (e.g., "5% per occurrence.... to a $ 1000 min").'
           - 'Don't extract the amount from premium , "{deductible_invalid}".'
           - 'Include "Waiting Period" values (e.g., "48hours") in the same field.'
-          - **'extract deductibles from every line every sentences in the image.'** 
+          - **'extract deductibles from every line every sentences from the image.'** 
 
         - subdeductible and aggregate:
           - 'Extract the sub-deductible label (e.g., "{sublimits_and_aggregates}") found near the deductible amount and extract only once "{sublimits_and_aggregates}".'
-          - '"{sublimits_and_aggregates}" will be beside of the deductible amount even there is huge gap between amount and sublimits_and_aggregates.'
+          - 'extract "{sublimits_and_aggregates}" will be beside of the deductible amount even there is huge gap between amount and sublimits_and_aggregates.'
           - 'If same amount repeated, extract each separately with respective "{sublimits_and_aggregates}".'
           - 'If multiple deductible values exist on same row with different labels, extract each separately.'
           - 'If there is NO explicit "{sublimits_and_aggregates}" text or value in the source document, the value MUST be NULL.'
@@ -25,13 +26,14 @@ what_to_extract:
         - coverage for deductible:
           - 'Extract the full description from the "{coverages}" column that is on the same row as the deductible amount.'
           - 'If there is no explicit coverage, use the default "{deductible}" header.'
-          - 'For waiting periods, use "Waiting Period" as the coverage.' 
+          - 'Dont extract big/long lines description with coverage, extract only "{coverages}" until there is no coverage mentions.'
+          - 'For waiting periods, use "Waiting Period" as the coverage.'
 
         - line_of_business:
          - 'extract the line_of_business(lob) from the page.'
 
     rules:
-      - '**CRITICAL: extract deductibles from every line every sentences in the image.**'
+      - '**CRITICAL: extract deductibles from every line every sentences from the image.**'
       - 'Dont extract the deductible amount in limits.'
       - 'Only extract data from rows that have a numerical deductible amount.'
       - 'Do not extract anything from rows that contain only a dollar sign ($) or no numerical value or NA.'

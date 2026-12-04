@@ -1,0 +1,47 @@
+
+field: "limits"
+
+also_appears_as: ["{alternate_limits}"]
+
+system_notes:
+  - "REFERENCE ONLY: All examples in descriptions are for reference and context. Do not extract the example text itself unless it literally appears in the document."
+  - "STRICT ADHERENCE: Follow all 'must' and 'ignore' constraints without exception. Follow the prompt, do not hallucinate."
+  - "TABLE AWARENESS: This page can hold several stacked tables (vehicle schedule, coverages, cargo). The 'NO.' and 'UNIT ID' columns are only row counters. They are never part of an amount or a coverage name."
+
+what_to_extract:
+  limits:
+    description: |
+      A list where each item has:
+
+        - "limit cost new amount":
+          - 'If an "Original Cost New", "Cost New", "OCN" or "Stated Amount" column or label exists, extract only the amount under or after that header (e.g., in "COST NEW: 96405", extract "96405").'
+          - 'If none of those headers exist on the page, extract the amount under the "CARGO LIMIT" or "{limits}" column (e.g., "100,000").'
+          - 'Extract only the amount. Never join the row number or unit ID to it (e.g., "100,000 1" or "1 100,000" is WRONG; "100,000" is CORRECT).'
+          - 'Do not extract amounts from "CARGO DED", "THEFT DED", "{deductible}", "Comprehensive Deductible" or "Collision Deductible".'
+          - 'Do not extract amounts from "CARGO RATE" (e.g., ".4000"), "CARGO PREM", "Premium" or "Premiums" columns.'
+          - 'Do not extract amounts from the "COVERED AUTOS LIAB", "PIP" or "UM/UIM" columns. These are premiums or symbols, not limits.'
+          - 'Ignore values that belong to "{invalid_coverage}".'
+
+        - "vehicle identification for limits":
+          - 'A VIN goes in this field ONLY when the amount came from an "Original Cost New", "Cost New" or "Stated Amount" header. In that case, use "{vin_coverage}" and add the VIN for that row from the vehicle schedule table (e.g., "COST NEW - VIN 1XKWD29X8WR770708").'
+          - 'To match a VIN to a row, use the "NO." / "UNIT ID" value. Never output the row number or unit ID itself.'
+          - 'For normal cargo limits (no cost new / stated amount header on the page), use only the column header text as the coverage (e.g., "CARGO LIMIT"). Do NOT add a VIN, unit ID, row number, year, make or vehicle type.'
+          - 'Never output only numbers as the coverage (e.g., "1", "2", "100,000 1" are invalid).'
+
+        - line_of_business:
+          - 'Extract the line of business (LOB) for each item.'
+          - 'Identify the LOB from the referred LOB list below (e.g., "CARGO LIMIT" → Motor Truck Cargo / Inland Marine, "Cost New" / "Stated Amount" → Auto Physical Damage).'
+
+    rules:
+      - 'Do not extract any "{limits}" from "Auto Liability" (e.g., the "COVERED AUTOS LIAB" column). That LOB is not valid for this field.'
+      - 'If "{alternate_limits}" headers (Cost New / Original Cost New / Stated Amount) appear anywhere on the page, extract only from those headers and skip "CARGO LIMIT", "limits", "limit", "Limit of Insurance" and "limits of Insurance" amounts.'
+      - 'Extract single-line limits too, even when they are not in a table.'
+      - 'Skip entries where "{deductible}" is mentioned.'
+      - 'Skip rows that contain "{invalid_headers}" or have no valid limit amount.'
+      - 'Skip empty columns and empty rows.'
+      - 'If several rows have the same amount and the same coverage, and no VIN is attached (normal cargo limits), return ONE entry instead of repeating it per vehicle.'
+      - 'Keep the amount formatted exactly as shown in the source (e.g., "100,000", "$60,000 Origin Cost New", "COST NEW: 10100").'
+      - 'If a key has no value, omit the key entirely (do not return null or "").'
+
+
+output_fields: ['limit cost new amount', 'vehicle identification for limits', 'line_of_business']

@@ -97,7 +97,7 @@ limits_coverage_two_column.yaml,limits_coverage_two_column.yaml,True,94
 sublimits_amount_with_coverage.yaml,sublimits_amount_with_coverage.yaml,True,95
 sublimits_amount_with_coverage.yaml,sublimits_amount_with_coverage.yaml,True,96
 underlying_limits_with_coverage.yaml,underlying_limits_with_coverage.yaml,True,97
-limits_with_coverage.yaml,sublimits_with_coverage.yaml,False,98
+limits_with_coverage.yaml,limits_with_coverage.yaml,True,98
 alternate_limits_with_coverage.yaml,alternate_limits_with_coverage.yaml,True,99
 sublimits_with_coverage.yaml,sublimits_with_coverage.yaml,True,100
 limits_with_coverage.yaml,limits_with_coverage.yaml,True,101
@@ -138,7 +138,7 @@ vertical-aligned-limit-values.yaml,vertical-aligned-limit-values.yaml,True,135
 vertical-aligned-limit-values.yaml,vertical-aligned-limit-values.yaml,True,136
 sublimits_with_coverage.yaml,sublimits_with_coverage.yaml,True,137
 stated_amt_with_coverage.yaml,stated_amt_with_coverage.yaml,True,138
-limits_with_coverage.yaml,limits_with_coverage.yaml,True,139
+limits_with_coverage.yaml,sublimits_with_coverage.yaml,False,139
 sublimits_with_coverage.yaml,sublimits_with_coverage.yaml,True,140
 sublimits_with_coverage.yaml,sublimits_with_coverage.yaml,True,141
 limits_with_coverage.yaml,limits_with_coverage.yaml,True,142
@@ -187,7 +187,7 @@ stated_amt_with_coverage.yaml,stated_amt_with_coverage.yaml,True,184
 sublimit_with_multiple_coverage.yaml,sublimit_with_multiple_coverage.yaml,True,185
 sublimit_with_multiple_coverage.yaml,sublimit_with_multiple_coverage.yaml,True,186
 alternate_limits_with_coverage.yaml,alternate_limits_with_coverage.yaml,True,187
-limits_with_coverage.yaml,sublimits_with_coverage.yaml,False,188
+limits_with_coverage.yaml,limits_with_coverage.yaml,True,188
 sublimits_with_coverage.yaml,sublimits_with_coverage.yaml,True,189
 sublimits_with_coverage.yaml,sublimits_with_coverage.yaml,True,190
 sublimits_with_coverage.yaml,sublimits_with_coverage.yaml,True,191
@@ -203,3 +203,14 @@ limits_with_coverage.yaml,limits_with_coverage.yaml,True,200
 limits_with_coverage.yaml,limits_with_coverage.yaml,True,201
 limits_with_coverage.yaml,limits_with_coverage.yaml,True,202
 limits_with_coverage.yaml,limits_with_coverage.yaml,True,203
+sublimits_with_coverage.yaml,sublimits_with_coverage.yaml,True,204
+alternate_limits_with_coverage.yaml,alternate_limits_with_coverage.yaml,True,205
+cost_new_with_vin_only.yaml,cost_new_with_vin_only.yaml,True,206
+cost_new_with_vin_only.yaml,cost_new_with_vin_only.yaml,True,207
+cost_new_with_vin_only.yaml,cost_new_with_vin_only.yaml,True,208
+cost_new_with_vin_only.yaml,cost_new_with_vin_only.yaml,True,209
+cost_new_with_vin_only.yaml,cost_new_with_vin_only.yaml,True,210
+cargo_limits_with_auto_coverage.yaml,cargo_limits_with_auto_coverage.yaml,True,211
+cargo_limits_with_auto_coverage.yaml,cargo_limits_with_auto_coverage.yaml,True,212
+cargo_limits_with_auto_coverage.yaml,cargo_limits_with_auto_coverage.yaml,True,213
+cargo_limits_with_auto_coverage.yaml,cargo_limits_with_auto_coverage.yaml,True,214
