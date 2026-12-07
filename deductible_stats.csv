@@ -6,7 +6,7 @@ deductible_with_coverage.yaml,deductible_with_coverage.yaml,True,3
 deductible_with_coverage.yaml,deductible_with_coverage.yaml,True,4
 deductible_with_coverage.yaml,deductible_with_coverage.yaml,True,5
 deductible_with_coverage.yaml,deductible_with_coverage.yaml,True,6
-subdeductible_with_coverage.yaml,indescription_subdeductible.yaml,False,7
+subdeductible_with_coverage.yaml,subdeductible_with_coverage.yaml,True,7
 deductible_with_coverage.yaml,deductible_with_coverage.yaml,True,8
 deductible_with_coverage.yaml,deductible_with_coverage.yaml,True,9
 deductible_with_coverage.yaml,deductible_with_coverage.yaml,True,10
@@ -68,7 +68,7 @@ header_description.yaml,header_description.yaml,True,65
 header_description.yaml,header_description.yaml,True,66
 header_description.yaml,header_description.yaml,True,67
 tabular_under_tag.yaml,tabular_under_tag.yaml,True,68
-deductible_with_coverage.yaml,deductible_with_coverage.yaml,True,69
+deductible_with_coverage.yaml,subdeductible_with_coverage.yaml,False,69
 deductible_with_coverage.yaml,deductible_with_coverage.yaml,True,70
 deductible_with_coverage.yaml,deductible_with_coverage.yaml,True,71
 new_under_header_tag.yaml,new_under_header_tag.yaml,True,72
@@ -95,7 +95,7 @@ description_coverage.yaml,description_coverage.yaml,True,92
 single_retained_limit.yaml,single_retained_limit.yaml,True,93
 retrained_limit.yaml,retrained_limit.yaml,True,94
 retrained_limit.yaml,retrained_limit.yaml,True,95
-subdeductible_with_coverage.yaml,subdeductible_with_coverage.yaml,True,96
+subdeductible_with_coverage.yaml,deductible_with_coverage.yaml,False,96
 deductible_with_section_coverage.yaml,deductible_with_section_coverage.yaml,True,97
 deductible_with_section_coverage.yaml,deductible_with_section_coverage.yaml,True,98
 new_subdeductible-1.yaml,new_subdeductible-1.yaml,True,99
@@ -155,7 +155,7 @@ only_hours.yaml,only_hours.yaml,True,152
 retention_undertag.yaml,retention_undertag.yaml,True,153
 header_test.yaml,header_test.yaml,True,154
 header_test.yaml,header_test.yaml,True,155
-subdeductible_with_coverage.yaml,subdeductible_with_coverage.yaml,True,156
+subdeductible_with_coverage.yaml,new_under_header_tag.yaml,False,156
 header_test.yaml,header_test.yaml,True,157
 top_header_retention.yaml,top_header_retention.yaml,True,158
 header_test.yaml,header_test.yaml,True,159
@@ -250,3 +250,17 @@ subdeductible_with_coverage.yaml,subdeductible_with_coverage.yaml,True,247
 deductible_with_coverage.yaml,deductible_with_coverage.yaml,True,248
 deductible_with_auto_coverage.yaml,deductible_with_auto_coverage.yaml,True,249
 deductible_with_auto_coverage.yaml,deductible_with_auto_coverage.yaml,True,250
+deductible_auto_description.yaml,deductible_auto_description.yaml,True,251
+deductible_auto_description.yaml,deductible_auto_description.yaml,True,252
+deductible_auto_description.yaml,deductible_auto_description.yaml,True,253
+deductible_auto_description.yaml,deductible_auto_description.yaml,True,254
+deductible_auto_description.yaml,deductible_auto_description.yaml,True,255
+deductible_auto_description.yaml,deductible_auto_description.yaml,True,256
+deductible_auto_description.yaml,deductible_auto_description.yaml,True,257
+deductible_auto_description.yaml,deductible_auto_description.yaml,True,258
+deductible_auto_description.yaml,deductible_auto_description.yaml,True,259
+deductible_auto_description.yaml,deductible_auto_description.yaml,True,260
+deductible_auto_description.yaml,deductible_auto_description.yaml,True,261
+deductible_auto_description.yaml,deductible_auto_description.yaml,True,262
+deductible_auto_description.yaml,deductible_auto_description.yaml,True,263
+deductible_auto_description.yaml,deductible_auto_description.yaml,True,264

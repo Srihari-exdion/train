@@ -1,36 +1,51 @@
+
 field: "deductible"
 
-also_appears_as: ["{deductible}"] 
+also_appears_as: ["{deductible}"]
 
 what_to_extract:
   deductible:
     description: |
-      A list where each item has:
+      A list where each item contains:
 
         - deductible amount:
-          - 'Must contain only currency values related to policy deductible (examples: "$60,000", "20 hours", "$2,000,000 deductible", "$1,000,000").'
-          - 'Don't extract the amount from these or under these "{invalid_headers}".'
-          - 'Don't extract the amount from premium'.
-          - 'extract only from under "Ded/Ret Amount" till "excess of" in between these two headers are valid deductibles.'
-          - 'dont extract under "Excess of" because under these columns the deductible amount is not valid.'
+          - 'Extract only explicitly stated deductible amounts, including currency values (e.g., "$2,000", "$60,000", "$2,000,000") and explicitly stated time-based deductibles (e.g., "20 hours").'
+          - 'Extract amounts from the "Deductible" column in auto coverage schedules.'
+          - 'For other deductible tables, extract only amounts appearing under "Ded/Ret Amount" and before the "Excess of" header.'
+          - 'Do not extract amounts appearing under or after "Excess of".'
+          - 'Do not extract amounts from "{invalid_headers}".'
+          - 'Do not extract amounts from Premium, Limit of Insurance, limits, or other non-deductible columns.'
+          - 'Do not treat Original Cost New, Cost New, Stated Amount, or vehicle values as deductible amounts.'
 
         - coverage for deductible:
-          - 'Associated description given by LIABILITY "{auto_coverage}" etc.'
-          - 'Extract deductibles which are in description like (eg: "deductible") with amount and separated by this symbol";".'
-          - **'Don't extract from "No" column (eg., "2,500 8 CARGO DED", "5,000 7 THEFT DED" etc...)  for deductibles coverage.'**
+          - 'Extract the auto coverage specified under "{auto_coverage}".'
+          - 'Associate each deductible amount with its corresponding auto coverage (e.g., Comprehensive, Collision, Liability, Medical Payments).'
+          - 'Extract the corresponding vehicle description (e.g., "2014 BMW X3") associated with the deductible coverage.'
+          - 'Combine the auto coverage name and vehicle description to identify which vehicle the deductible belongs to (e.g., "Comprehensive - 2014 BMW X3", "Collision - 2014 BMW X3").'
+          - 'Use the vehicle details section containing information such as Vehicle Number, Description, VIN Number, and other vehicle identifiers to establish the vehicle association.'
+          - 'Associate a coverage table with a vehicle only when the document layout clearly establishes that relationship. A vehicle description appearing after a coverage table must not automatically be assigned to that preceding table.'
+          - 'When multiple vehicles are present, associate each deductible only with the vehicle whose coverage schedule it belongs to. Do not transfer vehicle descriptions or deductible amounts between vehicles.'
+          - 'Do not extract a standalone vehicle description or VIN as deductible coverage.'
+          - 'Extract deductibles from descriptions containing terms such as "Comp Ded", "Coll Ded", or other deductible-related coverage descriptions, with their corresponding amounts.'
+          - 'Do not extract values from the "No" column (e.g., "2,500 8 CARGO DED", "5,000 7 THEFT DED") as deductible amounts or coverage descriptions.'
+          - 'Do not leave "coverage for deductible" blank. Use the coverage description from the same row and include the corresponding vehicle description whenever the relationship is explicitly established.'
+          - 'If the vehicle description cannot be reliably associated with the deductible, do not invent or assume a vehicle association. Extract only the explicitly supported coverage description.'
 
         - line_of_business:
-          - 'extract the line_of_business(lob) from the page.'        
+          - 'Extract the line_of_business (LOB) explicitly specified on the page.'
+          - 'Do not infer the line of business from the vehicle description or coverage name.'
 
     rules:
-      - 'Produce two entries per row if both have valid deductible amounts (eg: Comp ded and Coll Ded).'
-      - 'Skip rows containing "{invalid_headers}", "form number", "form no" or with no valid deductible amount.'
-      - 'Do not leave "coverage for deductible" blank — always pull the description from the same row as the deductible.'
+      - 'Produce separate entries for each valid deductible amount and its corresponding coverage (e.g., produce two entries for Comprehensive Deductible and Collision Deductible when both have valid amounts).'
+      - 'Each deductible entry must retain its corresponding vehicle association whenever explicitly established.'
+      - 'Skip rows containing "{invalid_headers}", "form number", or "form no", or rows without a valid deductible amount.'
+      - 'Do not extract values belonging to "{limits}" because limits are not deductible amounts.'
+      - 'Do not extract premium values or values appearing under the Limit of Insurance column.'
+      - 'Do not extract values under "Excess of".'
+      - 'Do not associate a deductible with a vehicle based solely on page proximity.'
       - 'If a key has no value, omit the key entirely (do not return null or "").'
-      - 'If a key has "NOT APPLICABLE" in the value omit the key entirely (do not return null or "").'
-      - 'dont extract which are containing "{limits}" values in row and columns because these are invalid deductible amount.'
-      - 'extract only from under "Ded/Ret Amount" till "excess of" in between these two headers are valid deductibles.'
-      - 'dont extract under "Excess of" because under these columns the deductible amount is not valid.'
-
+      - 'If a key has "NOT APPLICABLE" as its value, omit the key entirely (do not return null or "").'
+      - 'Do not infer, fabricate, or hallucinate deductible amounts, coverage descriptions, or vehicle associations.'
+      - 'Preserve the original deductible amount and its corresponding coverage relationship.'
 
 output_fields: ['deductible amount', 'coverage for deductible', 'line_of_business']
