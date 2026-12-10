@@ -26,6 +26,7 @@ what_to_extract:
           - 'Identify the Line of Business (LOB) for the each row from the referred LOB below.'
 
     rules:
+      - 'Extract normal policy limits as separate entries when they appear on the same page as Original Cost New, Cost New, or Stated Amount values.'
       - 'Identify vehicle blocks: Each block contains 3 rows of data for one vehicle.'
       - 'Row 1 anchor: Contains the VIN (e.g., 1FDWE...).'
       - 'Row 3 anchor: Contains the Stated Limit "{stated_limit}" (e.g., 24,205).'

@@ -14,8 +14,8 @@ what_to_extract:
       A list where each item has:
 
         - "limit cost new amount":
-          - 'If an "Original Cost New", "Cost New", "OCN" or "Stated Amount" column or label exists, extract only the amount under or after that header (e.g., in "COST NEW: 96405", extract "96405").'
-          - 'If none of those headers exist on the page, extract the amount under the "CARGO LIMIT" or "{limits}" column (e.g., "100,000").'
+          - 'Extract the amount under or after an "Original Cost New", "Cost New", "OCN" or "Stated Amount" header (e.g., in "COST NEW: 96405", extract "96405").'
+          - 'Also extract amounts under the "CARGO LIMIT" or "{limits}" column (e.g., "100,000"), even when Cost New or Stated Amount appears on the page.'
           - 'Extract only the amount. Never join the row number or unit ID to it (e.g., "100,000 1" or "1 100,000" is WRONG; "100,000" is CORRECT).'
           - 'Do not extract amounts from "CARGO DED", "THEFT DED", "{deductible}", "Comprehensive Deductible" or "Collision Deductible".'
           - 'Do not extract amounts from "CARGO RATE" (e.g., ".4000"), "CARGO PREM", "Premium" or "Premiums" columns.'
@@ -25,7 +25,7 @@ what_to_extract:
         - "vehicle identification for limits":
           - 'A VIN goes in this field ONLY when the amount came from an "Original Cost New", "Cost New" or "Stated Amount" header. In that case, use "{vin_coverage}" and add the VIN for that row from the vehicle schedule table (e.g., "COST NEW - VIN 1XKWD29X8WR770708").'
           - 'To match a VIN to a row, use the "NO." / "UNIT ID" value. Never output the row number or unit ID itself.'
-          - 'For normal cargo limits (no cost new / stated amount header on the page), use only the column header text as the coverage (e.g., "CARGO LIMIT"). Do NOT add a VIN, unit ID, row number, year, make or vehicle type.'
+          - 'For normal cargo limits, use only the column header text as the coverage (e.g., "CARGO LIMIT"). Do NOT add a VIN, unit ID, row number, year, make or vehicle type.'
           - 'Never output only numbers as the coverage (e.g., "1", "2", "100,000 1" are invalid).'
 
         - line_of_business:
@@ -33,8 +33,8 @@ what_to_extract:
           - 'Identify the LOB from the referred LOB list below (e.g., "CARGO LIMIT" → Motor Truck Cargo / Inland Marine, "Cost New" / "Stated Amount" → Auto Physical Damage).'
 
     rules:
-      - 'Do not extract any "{limits}" from "Auto Liability" (e.g., the "COVERED AUTOS LIAB" column). That LOB is not valid for this field.'
-      - 'If "{alternate_limits}" headers (Cost New / Original Cost New / Stated Amount) appear anywhere on the page, extract only from those headers and skip "CARGO LIMIT", "limits", "limit", "Limit of Insurance" and "limits of Insurance" amounts.'
+      - 'Do not treat premiums or coverage symbols in "COVERED AUTOS LIAB" as limits; extract actual monetary policy limits shown under a "Limits" or "Limit of Insurance" column.'
+      - 'Extract normal policy limits as separate entries when they appear on the same page as Original Cost New, Cost New, or Stated Amount values.'
       - 'Extract single-line limits too, even when they are not in a table.'
       - 'Skip entries where "{deductible}" is mentioned.'
       - 'Skip rows that contain "{invalid_headers}" or have no valid limit amount.'

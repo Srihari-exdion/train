@@ -31,6 +31,7 @@ what_to_extract:
           - 'Identify the Line of Business (LOB) for the each row from the referred LOB below.'
 
     rules:
+      - 'Extract normal policy limits as separate entries when they appear on the same page as Original Cost New, Cost New, or Stated Amount values.'
       - 'IMPORTANT: Pay strict attention to multi-line cell layouts where the 1st row is Year, the 2nd row is Premium, and the 3rd row is the Limit amount. "{covered_auto}"", "{liability_premium}"'
       - 'Skip entries where "{deductible}" or "Ded" is mentioned in the specific limit slot. (e.g., 1000 ded)'
       - 'Skip rows containing "{invalid_headers}" or with no valid limit amount.'

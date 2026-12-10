@@ -26,6 +26,7 @@ what_to_extract:
           - 'Identify the Line of Business (LOB) for the each row from the referred LOB below.'
 
     rules:
+      - 'Extract normal policy limits as separate entries when they appear on the same page as Original Cost New, Cost New, or Stated Amount values.'
       - 'Extract single line limits as well which are not in tabular format'
       - 'Skip entries where "{deductible}" is mentioned.'
       - 'Skip rows containing "{invalid_headers}" or with no valid limit amount.'

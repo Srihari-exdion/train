@@ -13,9 +13,9 @@ what_to_extract:
       A list where each item has:
 
         - "limit cost new amount":
-          - 'Extract only the numerical value immediately following the "COST NEW:" label. (e.g., in "COST NEW: 96405", extract "96405"). "{extra_info}"'
-          - 'extract only from "Cost New", "original cost new".'
-          - 'Ignore values that belong to "{invalid_coverage}", "limits","limit", "Limit of Insurance", "limits of Insurance".'
+          - 'Extract the numerical value immediately following the "COST NEW:" label. (e.g., in "COST NEW: 96405", extract "96405"). "{extra_info}"'
+          - 'Extract from "Cost New" and "Original Cost New", and also extract other valid policy limits on the page.'
+          - 'Ignore values that belong to "{invalid_coverage}".'
           - 'Do not extract the limit amount from "Premiums" or "Premium" column.'
           - 'If header is "Premium", "Premiums", or "Deductible" do not extract that amount.'
           - 'do not extract if there is any context of "{deductible}", "Comprehensive Deductible", "Collision Deductible" dont extract cause its invalid limits.'
@@ -32,8 +32,7 @@ what_to_extract:
           - 'Identify the Line of Business (LOB) for the each row from the referred LOB below.'
 
     rules:
-      - 'do not extract if there is any context of "{limits}", dont extract cause its not valid lob, in "auto liability" no one considered normal limits.'
-      - 'do not extract $ amount which are from  "limits","limit", "Limit of Insurance", "limits of Insurance" if you find "{alternate_limits}" these headers in image.'
+      - 'Extract normal policy limits as separate entries when they appear on the same page as Original Cost New, Cost New, or Stated Amount values.'
       - 'Extract single line limits as well which are not in tabular format'
       - 'Skip entries where "{deductible}" is mentioned.'
       - 'Skip rows containing "{invalid_headers}" or with no valid limit amount.'

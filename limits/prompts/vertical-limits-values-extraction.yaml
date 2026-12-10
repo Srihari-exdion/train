@@ -15,7 +15,7 @@ what_to_extract:
             - 'Ignore values that belong to "{invalid_coverage}".'
             - 'Strictly ignore values belonging to: "{invalid_coverage}" or headers like: "{invalid_headers}".'
             - 'extract all "{proposal_limit_headers}" column or row if you finds extract all $ amount that you found under these "{proposal_limit_headers}" headers.'
-            - 'if there is any context of "{invalid_limits_for_cost_new}", "limits","limit", "Limit of Insurance",,"{deductible}", "Comp Ded", "Coll Ded" dont extract cause its invalid limits.'
+            - 'Do not extract values from "{deductible}", "Comp Ded", or "Coll Ded" because they are deductibles, not limits.'
             - 'Do not extract from ded .'
       
 
@@ -28,6 +28,7 @@ what_to_extract:
             - 'Identify the Line of Business (LOB) for the each row from the referred LOB below.'
 
     rules:
+      - 'Extract normal policy limits as separate entries when they appear on the same page as Original Cost New, Cost New, or Stated Amount values.'
       - 'Skip entries where "forms", "{deductible}" is mentioned.'
       - 'extract "amount" column into limits.'
       - 'Skip rows containing "{invalid_headers}" or with no valid limit amount.'
