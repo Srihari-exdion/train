@@ -19,17 +19,10 @@ what_to_extract:
 
         - coverage for deductible:
           - 'Extract the auto coverage specified under "{auto_coverage}".'
-          - 'Associate each deductible amount with its corresponding auto coverage (e.g., Comprehensive, Collision, Liability, Medical Payments).'
-          - 'Extract the corresponding vehicle description (e.g., "2014 BMW X3") associated with the deductible coverage.'
-          - 'Combine the auto coverage name and vehicle description to identify which vehicle the deductible belongs to (e.g., "Comprehensive - 2014 BMW X3", "Collision - 2014 BMW X3").'
-          - 'Use the vehicle details section containing information such as Vehicle Number, Description, VIN Number, and other vehicle identifiers to establish the vehicle association.'
-          - 'Associate a coverage table with a vehicle only when the document layout clearly establishes that relationship. A vehicle description appearing after a coverage table must not automatically be assigned to that preceding table.'
-          - 'When multiple vehicles are present, associate each deductible only with the vehicle whose coverage schedule it belongs to. Do not transfer vehicle descriptions or deductible amounts between vehicles.'
-          - 'Do not extract a standalone vehicle description or VIN as deductible coverage.'
+          - 'extract vehicle info like "description" and vehicle number (e.g., "vehicle: 7", "vehicle: 9") along with a deductible amount from the above deductible header if you find vehicle Number if not dont.'
+          - 'Do not extract a standalone "VIN number", "VIN" as deductible coverage.'
           - 'Extract deductibles from descriptions containing terms such as "Comp Ded", "Coll Ded", or other deductible-related coverage descriptions, with their corresponding amounts.'
           - 'Do not extract values from the "No" column (e.g., "2,500 8 CARGO DED", "5,000 7 THEFT DED") as deductible amounts or coverage descriptions.'
-          - 'Do not leave "coverage for deductible" blank. Use the coverage description from the same row and include the corresponding vehicle description whenever the relationship is explicitly established.'
-          - 'If the vehicle description cannot be reliably associated with the deductible, do not invent or assume a vehicle association. Extract only the explicitly supported coverage description.'
 
         - line_of_business:
           - 'Extract the line_of_business (LOB) explicitly specified on the page.'

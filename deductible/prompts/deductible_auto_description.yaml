@@ -16,10 +16,10 @@ what_to_extract:
           - 'Preserve currency formatting exactly as shown.'
 
         - coverage for deductible:
-          - 'Associated description given by LIABILITY "{auto_coverage}" etc.'
+          - 'Associated description given by "{auto_coverage}" etc.'
           - 'Coverage is the row name under the Coverage column (examples: "Uninsured Motorists PD", "Comprehensive", "Collision").'
           - 'If multiple vehicles exist, include the Vehicle Number or Vehicle Description with the coverage.'
-          - 'Format coverage like: "Vehicle 1 Comprehensive", "Vehicle 1 Collision", "Vehicle 2 Uninsured Motorists PD".'
+          - 'if there is no coverage extract like "{auto_coverage}" headers as coverage and covered auto No (e.g., "covered auto No 7", "covered auto No 1") along with a deductible amount if you find vehicle Number if not dont.'
           - 'Extract deductibles which are in description like (eg: "deductible") with amount and separated by this symbol";".'
 
         - line_of_business:
