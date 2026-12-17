@@ -15,7 +15,7 @@ what_to_extract:
         - "limit cost new amount":
           - 'Extract the numerical value immediately following the "COST NEW:" label. (e.g., in "COST NEW: 96405", extract "96405").'
           - 'extract the limit amount near "{alternate_limits}".'
-          - 'Also extract valid values that belong to "{limits}".'
+          - 'dont extract valid values that belong to "{limits}".'
           - 'Do not extract the limit amount from "Premiums" or "Premium" column'
           - 'If header is "Premium", "Premiums", or "Deductible" do not extract that amount'
           - 'if there is any context of "{deductible}", "Comprehensive Deductible", "Collision Deductible" dont extract cause its invalid limits.'

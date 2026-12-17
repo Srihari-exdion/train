@@ -11,9 +11,8 @@ what_to_extract:
     description: |
       A list where each item has:
         - limit amount:
-            - 'Extract values related to policy limits of liability. These may or may not contain a currency symbol like "$" or "USD". (examples: "$60,100", "2,010,000", "$645,596", "$1Moutside the limit", "$1,000,000 Sublimit;", "$250,000 Sublimit").'
-            - 'sometimes they mention like(eg., "$100,000 Sublimit;") extract in these kind of values till where you find this symbol in image ";".'
-            - 'When a limit cell appends the word "Sublimit" after the amount (e.g., row "Data Restoration | $250,000 Sublimit"), extract "$250,000 Sublimit" as "limit amount" and keep the left-column coverage name ("Data Restoration") as "coverage for limits" — never put the dollar amount into "coverage for limits".'
+            - 'Extract values related to policy limits of liability. These may or may not contain a currency symbol like "$" or "USD". (examples: "$60,100", "2,010,000", "$645,596", "$1Moutside the limit").'
+            - 'Do not include the word "Sublimit" / "Sub-limit" in the limit amount. When the amount is printed as "$100,000 Sublimit" or "$100,000 Sublimit;", extract only "$100,000".'
             - 'Extract monetary amount under ("Replacement Value") with coverage.'
             - 'Strictly ignore values belonging to: "{invalid_coverage}" or headers like: "{invalid_headers}".'
             - 'always dont extract two $ amounts in one string, separate them with respective headers and Coverage.'
@@ -35,7 +34,7 @@ what_to_extract:
       - 'Skip entries where "forms", "{deductible}" is mentioned.'
       - 'Skip rows containing "{invalid_headers}" or with no valid limit amount.'
       - 'Do not leave "coverage for limits" blank — always pull the description from the same row as the limit.'
-      - 'Preserve formatting exactly as shown in the source (e.g., "$250k defense sublimit", "$250K sublimit non-monetary defense").'
+      - 'Preserve the amount formatting exactly as shown in the source, but leave out the word "Sublimit" / "Sub-limit" from the limit amount.'
       - 'If a key has no value, omit the key entirely (do not return null or "").'
 
 output_fields: ['limit amount','coverage for limits', 'line_of_business']
