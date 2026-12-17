@@ -11,8 +11,9 @@ what_to_extract:
     description: |
       A list where each item has:
         - limit amount:
-            - 'Extract values related to policy limits of liability. These may or may not contain a currency symbol like "$" or "USD". (examples: "$60,100", "2,010,000", "$645,596", "$1Moutside the limit", "$1,000,000 Sublimit;").'
+            - 'Extract values related to policy limits of liability. These may or may not contain a currency symbol like "$" or "USD". (examples: "$60,100", "2,010,000", "$645,596", "$1Moutside the limit", "$1,000,000 Sublimit;", "$250,000 Sublimit").'
             - 'sometimes they mention like(eg., "$100,000 Sublimit;") extract in these kind of values till where you find this symbol in image ";".'
+            - 'When a limit cell appends the word "Sublimit" after the amount (e.g., row "Data Restoration | $250,000 Sublimit"), extract "$250,000 Sublimit" as "limit amount" and keep the left-column coverage name ("Data Restoration") as "coverage for limits" — never put the dollar amount into "coverage for limits".'
             - 'Extract monetary amount under ("Replacement Value") with coverage.'
             - 'Strictly ignore values belonging to: "{invalid_coverage}" or headers like: "{invalid_headers}".'
             - 'always dont extract two $ amounts in one string, separate them with respective headers and Coverage.'
